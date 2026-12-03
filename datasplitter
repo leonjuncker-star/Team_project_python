@@ -1,0 +1,11 @@
+def data_split(list1, list2):
+    len1 = len(list1) * 0.8
+    len2 = len(list2) * 0.8
+    
+    training1 = list1[len1:]
+    training2 = list2[len2:]
+    
+    validation1 = list1[:len1]
+    validation2 = list2[:len2]
+    
+    return training1, training2, validation1, validation2
