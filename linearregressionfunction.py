@@ -27,6 +27,7 @@ def linear_regression(years_since_1958_list, atmospheric_co2_list):
     y_predict = model.predict(x)
 
     print(f"y = {model.coef_[0]}x + {model.intercept_}")#slope
+    print(f"R² = {model.score(x,y)}")
 
     plt.scatter(x, y, label="data point")
     plt.plot(x, y_predict, color="red", label="Linear regression")
