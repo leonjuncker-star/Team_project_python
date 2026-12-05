@@ -1,35 +1,47 @@
-def linear_regression():
-  import numpy as np
-  import matplotlib.pyplot as plt
-  from sklearn.linear_model import LinearRegression
-  import csv
 
-  decimal_date=[]
-  carbon_dioxide_ppm=[]
-  
-  with open("archive.csv","r",newline="") as file:
-    reader=csv.reader(file)
-    next(reader)
+import numpy as np
+import matplotlib.pyplot as plt
 
-    for row in reader:
-      decimal_date.append(float(row[2]))
-      carbon_dioxide_ppm.append(float(row[3]))
-      
-    x=np.array(decimal_date)
-    y=np.array(carbon_dioxide_ppm)
-    x=x.reshape(-1,1)
-    
-    model=LinearRegression()
-    model.fit(x,y)
-    new_prediction=model.predict(([2030]))
-    y_predict=model.predict(x)
-    plt.scatter(x,y,label="data point")
-    plt.plot(x,y_predict, color="pink",label="Linear regression")
-    plt.title("linear regression")
-    plt.xlabel("x")
-    plt.ylabel("y")
+from sklearn.linear_model import LinearRegression
+
+""" fits a linear regression model to atmospheric CO2 data over time,
+    predicts the CO2 level for the year 2030, and plots the regression line"""
+def linear_regression(years_since_1958_list, atmospheric_co2_list):
+    clean_years_since_1958_list = []
+    clean_atmospheric_co2_list = []
+
+    for i in range (len(years_since_1958_list)):#does not use a row if it includes none instead of a number
+        if years_since_1958_list[i] is not None and atmospheric_co2_list[i] is not None:
+            clean_years_since_1958_list.append(years_since_1958_list[i])
+            clean_atmospheric_co2_list.append(atmospheric_co2_list[i])
+
+    x = np.array(clean_years_since_1958_list)#converst into NumPy arrays
+    y = np.array(clean_atmospheric_co2_list)
+    x = x.reshape(-1, 1)#reshapes a one-dimensional array into a two-dimensional array
+
+    model = LinearRegression()#creates a linear regression model
+    model.fit(x, y)#trains model using x and y
+
+    new_prediction = model.predict([[2030-1958]])#predicts atmospheric CO2 in 2030
+    print("The atmospheric CO2 in 2030 is predicted to be", new_prediction[0])
+    y_predict = model.predict(x)
+
+    print(f"y = {model.coef_[0]}x + {model.intercept_}")#slope
+
+    plt.scatter(x, y, label="data point")
+    plt.plot(x, y_predict, color="red", label="Linear regression")
+    plt.title("Linear regression of atmospheric CO2 since 1958")
+    plt.xlabel("Years since 1958")
+    plt.ylabel("Atmospheric CO2 (ppm)")
     plt.legend()
     plt.show()
+
+    return model.coef_[0], model.intercept_, new_prediction[0], y_predict
+linear_regression(years_since_1958, atmospheric_co2)
+
+
+
+
 
   
 
