@@ -32,5 +32,6 @@ def dataset_cleaner(name):
                 continue
     return years_since_1958_list, atmospheric_co2_list
 
+years_since_1958, atmospheric_co2 = dataset_cleaner(name)
 print(dataset_cleaner(name))
 
