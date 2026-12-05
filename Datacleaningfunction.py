@@ -28,8 +28,8 @@ def dataset_cleaner(name):
                 atmospheric_co2_list.append(None)
                 years_since_1958_list.append(years_since_1958)
                 invalid_readings_count += 1
-                print(f"{invalid_readings_count} invalid readings detected.")
                 continue
+    print(f"{invalid_readings_count} invalid readings detected.")
     return years_since_1958_list, atmospheric_co2_list
 
 years_since_1958, atmospheric_co2 = dataset_cleaner(name)
