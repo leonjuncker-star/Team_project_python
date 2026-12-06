@@ -10,7 +10,7 @@ def linear_regression(years_since_1958_list, atmospheric_co2_list):
     clean_years_since_1958_list = []
     clean_atmospheric_co2_list = []
 
-    for i in range (len(years_since_1958_list)):#does not use a row if it includes none instead of a number
+    for i in range (len(years_since_1958_list)):#does not use a row if it includes none instead of a number because a regression can only use numbers
         if years_since_1958_list[i] is not None and atmospheric_co2_list[i] is not None:
             clean_years_since_1958_list.append(years_since_1958_list[i])
             clean_atmospheric_co2_list.append(atmospheric_co2_list[i])
