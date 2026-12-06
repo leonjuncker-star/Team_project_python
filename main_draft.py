@@ -91,6 +91,7 @@ def linear_regression(years_list, atmospheric_co2_list):
     plt.title("Linear regression of atmospheric CO2 since 1958")
     plt.xlabel("Years since 1958")
     plt.ylabel("Atmospheric CO2 (ppm)")
+    plt.grid()
     plt.legend()
     plt.show()
 
@@ -115,19 +116,37 @@ def polynomial_regression(years_list, atmospheric_co2_list, degree = 2):
 
     poly = PolynomialFeatures(degree=degree) #Sets the degree for the polynomial regression, here 2.
 
+    x = np.array(years_list).reshape(-1, 1) #Reshapes the data into a 2d array of dimensions number of samples x number of features
+    y = np.array(atmospheric_co2_list) #Transforms the output list into a np array
+
+    poly = PolynomialFeatures(degree=degree) #Sets the degree for the polynomial regression, here 2.
+
     x_poly = poly.fit_transform(x) #Transforms x into an array of shape [X, X^2]
     model_poly = LinearRegression() #Assigns the model type, here it is linear since we already squared the data previously
     model_poly.fit(x_poly, y) #Fits a model to the quadratic data
+
     target_2030_poly = poly.transform([[2030 - 1958]]) #Reshapes 72 into an array that works with the polynomial (see x_poly)
     poly_prediction_2030 = model_poly.predict(target_2030_poly)[0]
-    print("The atmospheric CO2 in 2030 is predicted to be", poly_prediction_2030)
+    print("The atmospheric CO2 in 2030 is predicted to be", poly_prediction_2030, "by the polynomial model")
+
     poly_prediction = model_poly.predict(x_poly)
-    slope_2nd_deg_poly = model_poly.coef_[2] #index 0 is the coefficient for the intercept, 1 for the 1st degree variable and 2 for the 2nd dgree variable
+    slope_2nd_deg_poly = model_poly.coef_[2] #index 0 is the coefficient for the intercept
     slope_1st_deg_poly = model_poly.coef_[1]
     intercept_poly = model_poly.intercept_
     print(f"y = {slope_2nd_deg_poly}x^2 {slope_1st_deg_poly}x + {intercept_poly}")
+
     r_squared_poly = model_poly.score(x_poly, y)
     print(f"R² = {r_squared_poly}")
+
+    plt.scatter(years_list, atmospheric_co2_list, label="data point")
+    plt.plot(years_list, model_poly.predict(x_poly), color="red", label="Polynomial regression")
+    plt.title("Polynomial regression of atmospheric CO2 since 1958")
+    plt.xlabel("Years since 1958")
+    plt.ylabel("Atmospheric CO2 (ppm)")
+    plt.grid()
+    plt.legend()
+    plt.show()
+    
     return model_poly, slope_2nd_deg_poly, slope_1st_deg_poly, intercept_poly, poly_prediction_2030, poly_prediction  #Returns a polynomial model
 
 def mean_absolute_error(y_true, y_pred):
