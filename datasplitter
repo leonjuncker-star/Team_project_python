@@ -1,6 +1,6 @@
-def data_split(list1, list2):
-    len1 = len(list1) * 0.8
-    len2 = len(list2) * 0.8
+def data_split(list1, list2, training_size):
+    len1 = (len(list1) * training_size) % 1
+    len2 = (len(list2) * training_size) % 1
     
     training1 = list1[len1:]
     training2 = list2[len2:]
