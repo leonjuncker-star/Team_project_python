@@ -1,0 +1,24 @@
+import numpy as np
+from sklearn.preprocessing import PolynomialFeatures
+from sklearn.linear_model import LinearRegression
+
+"""Trains a polynomial regression model from the inputs and outputs. Dimensions must match."""
+def polynomial_regression(features, output, degree = 2):
+    clean_features = []
+    clean_output = []
+
+    for i in range (len(clean_features)):#Does not use a row if it includes none instead of a number because a regression can only use numbers
+        if features[i] is not None and output[i] is not None:
+            clean_features.append(features[i])
+            clean_output.append(output[i])
+
+    x = np.array(features).reshape(-1 , 1) #Reshapes the data into a 2d array of dimensions number of samples x number of features
+    y = np.array(output) #Transforms the output list into a np array
+
+    poly = PolynomialFeatures(degree=degree, include_bias=False) #Sets the degree for the polynomial regression, here 2.
+
+    x_poly = poly.fit_transform(x) #Transforms x into an array of shape [X, X^2]
+    model = LinearRegression() #Assigns the model type, here it is linear since we already squared the data previously
+    model.fit(x_poly, y) #Fits a model to the quadratic data
+
+    return model #Returns a polynomial model
