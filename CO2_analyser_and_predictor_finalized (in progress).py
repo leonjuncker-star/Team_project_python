@@ -124,7 +124,8 @@ def save_results(years_list,co2_ppm_list,co2_ppm_predictions_linear,polynomial_c
         writer.writerow(["Years since 1958","Atmospheric CO2","Linear regression predicted CO2","Polynomial regression predicted CO2"])#Writes the header for each column
 
         for i in range(len(years_list)): #Adds each list as a its own column
-            writer.writerow([years_list[i],co2_ppm_list[i]],co2_ppm_predictions_linear,polynomial_co2_ppm_predict)
+            writer.writerow(years_since_1958_list[i],atmospheric_co2_list[i],linear_co2_predict[i],polynomial_co2_predict[i])
+       
 
 
 def main(dataset_name):
