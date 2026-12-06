@@ -1,11 +1,14 @@
+"""Splits the data into training and validation sets"""
 def data_split(list1, list2, training_size):
-    len1 = (len(list1) * training_size) % 1
-    len2 = (len(list2) * training_size) % 1
-    
-    training1 = list1[len1:]
-    training2 = list2[len2:]
-    
-    validation1 = list1[:len1]
-    validation2 = list2[:len2]
-    
+    if len(list1) != len(list2): #dimensions must match for same size sets
+        raise ValueError
+
+    index = int(len(list1) * training_size) #Finds the cutoff index
+
+    training1 = list1[index:] #Splits the data into 2
+    training2 = list2[index:]
+
+    validation1 = list1[:index]
+    validation2 = list2[:index]
+
     return training1, training2, validation1, validation2
