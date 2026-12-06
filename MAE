@@ -1,0 +1,8 @@
+"""Calculates the mean absolute error"""
+def mean_absolute_error(y_true, y_pred):
+    absolute_error = 0 #Initializes the error to 0
+    for i in range(len(y_true)): #Takes every item from the true output list
+        absolute_error += abs(y_true[i] - y_pred[i]) #Applies the absolute error formula
+
+    mae = absolute_error/len(y_true) #Calculates the mean error
+    return mae
