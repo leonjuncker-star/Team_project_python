@@ -40,26 +40,26 @@ def dataset_cleaner(dataset_name):
 def plotting_func(years, co2):
     plt.figure(figsize=(10, 10))
     plt.plot(years, co2, marker="none", label="Measured atmospheric PPM") #Data density
-    plt.title("Atmospheric CO2 PPM as a function of years since 1958")
+    plt.title("Atmospheric CO2 Concentration (in ppm) as a function of years since 1958")
     plt.xlabel("Years since 1958")
-    plt.ylabel("Atmospheric CO2 PPM")
+    plt.ylabel("Atmospheric CO2 Concentration (in ppm)")
     plt.grid(True)
     plt.legend()
     plt.show()
 
     plt.figure(figsize=(10, 10))
     plt.scatter(years, co2, marker="o", label="Measured atmospheric PPM")
-    plt.title("Atmospheric CO2 PPM as a function of years since 1958")
+    plt.title("Atmospheric CO2 Concentration (in ppm) as a function of years since 1958")
     plt.xlabel("Years since 1958")
-    plt.ylabel("Atmospheric CO2 PPM")
+    plt.ylabel("Atmospheric CO2 Concentration (in ppm)")
     plt.grid(True)
     plt.legend()
     plt.show()
 
     sns.kdeplot(co2)
-    plt.title("Atmospheric CO2 (in PPM) frequency ")
+    plt.title("Atmospheric CO2 Concentration (in ppm) measurement density")
     plt.xlabel("Atmospheric CO2 (in PPM)")
-    plt.ylabel("Frequency of atmospheric CO2 (in PPM) measurement")
+    plt.ylabel("Density of Atmospheric CO2 Concentration (in PPM) measurement")
     plt.grid(True)
     plt.show()
 
@@ -76,7 +76,7 @@ def linear_regression(years_list, atmospheric_co2_list):
     model_linear.fit(linear_years, linear_co2)#trains model
 
     linear_prediction_2030 = model_linear.predict([[2030-1958]])#predicts atmospheric CO2 in 2030
-    print("The atmospheric CO2 in 2030 is predicted to be", linear_prediction_2030[0])
+    print("The atmospheric CO2 Concentration in 2030 is predicted to be", linear_prediction_2030[0])
     linear_co2_predict = model_linear.predict(linear_years)
 
     slope=model_linear.coef_[0]
@@ -88,9 +88,9 @@ def linear_regression(years_list, atmospheric_co2_list):
 
     plt.scatter(linear_years, linear_co2, label="data point")
     plt.plot(linear_years, linear_co2_predict, color="red", label="Linear regression")
-    plt.title("Linear regression of atmospheric CO2 since 1958")
+    plt.title("Linear regression of atmospheric CO2 Concentration (in ppm) since 1958")
     plt.xlabel("Years since 1958")
-    plt.ylabel("Atmospheric CO2 (ppm)")
+    plt.ylabel("Atmospheric CO2 Concentration (in ppm)")
     plt.grid()
     plt.legend()
     plt.show()
@@ -102,13 +102,13 @@ def linear_regression(years_list, atmospheric_co2_list):
 
 # Saves the cleaned data into its own CSV.
 # @author: Victoria Baptista Da Silva
-def save_results(years_list,co2_ppm_list,co2_ppm_predictions_linear, polynomial_co2_ppm_predict):
+def save_results(years_list,co2_ppm_list,co2_ppm_predictions_linear, co2_ppm_predict_polynomial):
     with open("results.csv", "w", newline="") as file:
         writer = csv.writer(file)
         writer.writerow(["Years since 1958","Atmospheric CO2","Linear regression predicted CO2","Polynomial regression predicted CO2"])#Writes the header for each column
 
         for i in range(len(years_list)): #Adds each list as its own column
-            writer.writerow([years_list[i],co2_ppm_list[i],co2_ppm_predictions_linear[i], polynomial_co2_ppm_predict[i]])
+            writer.writerow([years_list[i],co2_ppm_list[i],co2_ppm_predictions_linear[i], co2_ppm_predict_polynomial[i]])
 
 def polynomial_regression(years_list, atmospheric_co2_list, degree = 2):
     x = np.array(years_list).reshape(-1, 1) #Reshapes the data into a 2d array of dimensions number of samples x number of features
