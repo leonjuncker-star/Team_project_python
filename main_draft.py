@@ -7,8 +7,6 @@ import numpy as np
 from sklearn.linear_model import LinearRegression
 from sklearn.preprocessing import PolynomialFeatures
 
-dataset_name = "MaunaLoaCO2.csv" #The file needs to be within the same directory as the PyCharm file.
-
 def dataset_cleaner(dataset_name):
     years_since_1958_list = []
     atmospheric_co2_list = []
@@ -208,5 +206,5 @@ def main(dataset_name):
     save_results(years_since_1958, atmospheric_co2, predicted_CO2_ppm_linear, predicted_CO2_ppm_poly)
     compare_models(linear_model, polynomial_model, years_validation, co2_validation, years_training, co2_training)
 
-
+dataset_name = "MaunaLoaCO2.csv" #The file needs to be within the same directory as the PyCharm file.
 main(dataset_name)
