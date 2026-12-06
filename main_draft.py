@@ -130,7 +130,7 @@ def polynomial_regression(years_list_cleaned, atmospheric_co2_list_cleaned, degr
     x = np.array(years_list_cleaned).reshape(-1, 1) #Reshapes the data into a 2d array of dimensions number of samples x number of features
     y = np.array(atmospheric_co2_list_cleaned) #Transforms the output list into a np array
 
-    poly = PolynomialFeatures(degree=degree, include_bias=True) #Sets the degree for the polynomial regression, here 2.
+    poly = PolynomialFeatures(degree=degree) #Sets the degree for the polynomial regression, here 2.
 
     x_poly = poly.fit_transform(x) #Transforms x into an array of shape [X, X^2]
     model_poly = LinearRegression() #Assigns the model type, here it is linear since we already squared the data previously
@@ -174,7 +174,7 @@ def compare_models(linear_model, poly_model, validation_features, true_values, t
 
     prediction1 = linear_model.predict(validation_features) #Uses the models to predict the validation output
 
-    poly = PolynomialFeatures(degree=2, include_bias=True) #Sets the degree for the polynomial regression, here 2.
+    poly = PolynomialFeatures(degree=2) #Sets the degree for the polynomial regression, here 2.
     validation_features_poly = poly.fit_transform(validation_features)
     prediction2 = poly_model.predict(validation_features_poly)
 
@@ -195,6 +195,11 @@ def compare_models(linear_model, poly_model, validation_features, true_values, t
 
     return error1, error2
 
+def whole_data(features, linear_model, poly_model):
+    x = np.array(features).reshape(-1, 1)
+    poly = PolynomialFeatures(degree=2)
+    x_poly = poly.fit_transform(x)
+    return linear_model.predict(x), poly_model.predict(x_poly)
 
 def main(dataset_name):
     years_since_1958, atmospheric_co2 = dataset_cleaner(dataset_name)
@@ -203,7 +208,8 @@ def main(dataset_name):
     linear_model, predicted_increase_in_CO2_ppm, modelled_CO2_ppm_in_1958, CO2_ppm_predicted_2030_linear, predicted_CO2_ppm_linear = linear_regression(years_training, co2_training)
     # readd: polynomial_co2_ppm_predict in the above list
     polynomial_model, slope_2nd_deg_poly, slope_1st_deg_poly, intercept_poly, CO2_ppm_predicted_2030_poly, predicted_CO2_ppm_poly = polynomial_regression(years_training, co2_training)
-    save_results(years_since_1958, atmospheric_co2, predicted_CO2_ppm_linear, predicted_CO2_ppm_poly)
+    whole_linear, whole_polynomial = whole_data(years_since_1958, linear_model, polynomial_model)
+    save_results(years_since_1958, atmospheric_co2, whole_linear, whole_polynomial)
     compare_models(linear_model, polynomial_model, years_validation, co2_validation, years_training, co2_training)
 
 dataset_name = "MaunaLoaCO2.csv" #The file needs to be within the same directory as the PyCharm file.
