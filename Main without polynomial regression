@@ -23,19 +23,13 @@ def dataset_cleaner(dataset_name):
                 years_since_1958 = (float(row[2]) - 1958)
                 atmospheric_co2 = float(row[3])
                 if years_since_1958 == "" or years_since_1958 < 0 or years_since_1958 > 100:
-                    years_since_1958_list.append(None) #Records "none" to indicate to the reader a value recording was attempted but failed because of an invalid date (simply continuing loses that information)
-                    atmospheric_co2_list.append(None)
-                    invalid_readings_count += 1
-                    print(f"{invalid_readings_count} invalid readings detected.")
-                    continue
+                    raise ValueError
                 elif atmospheric_co2 == "" or atmospheric_co2 == "not_recorded" or atmospheric_co2 > 500 or atmospheric_co2 < 150: #Atmospheric Co2 has never reached under 150 ppm and never over 500ppm in the last 1 million years.
                     raise ValueError
                 else:
                     atmospheric_co2_list.append(atmospheric_co2)
                     years_since_1958_list.append(years_since_1958)
             except ValueError: #Ensures a non-numerical current value doesn't cause the program to crash.
-                years_since_1958_list.append(years_since_1958)
-                atmospheric_co2_list.append(None) #Records "none" to indicate to the reader a value recording was attempted on a valid date but failed because of a faulty reading (simply continuing creates a mismatch between the date and CO2's indexing.)
                 invalid_readings_count += 1
                 print(f"{invalid_readings_count} invalid readings detected.")
                 continue
@@ -80,10 +74,9 @@ def linear_regression(years_since_1958_list, atmospheric_co2_list):
     clean_years_since_1958_list = []
     clean_atmospheric_co2_list = []
 
-    for i in range(len(years_since_1958_list)):  #Does not use a row if it includes none instead of a number because regressions don't support "none" as a value.
-        if years_since_1958_list[i] is not None and atmospheric_co2_list[i] is not None:
-            clean_years_since_1958_list.append(years_since_1958_list[i])
-            clean_atmospheric_co2_list.append(atmospheric_co2_list[i])
+    for i in range(len(years_since_1958_list)):
+        clean_years_since_1958_list.append(years_since_1958_list[i])
+        clean_atmospheric_co2_list.append(atmospheric_co2_list[i])
 
     linear_years = np.array(clean_years_since_1958_list)#converts into NumPy arrays
     linear_co2 = np.array(clean_atmospheric_co2_list)
@@ -131,9 +124,9 @@ def save_results(years_list,co2_ppm_list,co2_ppm_predictions_linear):#Uses the o
 def main(dataset_name):
     years_since_1958, atmospheric_co2 = dataset_cleaner(dataset_name)
     plotting_func(years_since_1958, atmospheric_co2)
-    predicted_increase_in_CO2_ppm, modelled_CO2_ppm_in_1958, CO2_ppm_predicted_2030_linear, predicted_CO2_ppm_polynomial = linear_regression(years_since_1958, atmospheric_co2)
+    predicted_increase_in_CO2_ppm, modelled_CO2_ppm_in_1958, CO2_ppm_predicted_2030_linear, predicted_CO2_ppm_linear = linear_regression(years_since_1958, atmospheric_co2)
     # readd: polynomial_co2_ppm_predict in the above list
-    save_results(years_since_1958, atmospheric_co2, CO2_ppm_predicted_2030_linear)
+    save_results(years_since_1958, atmospheric_co2, predicted_CO2_ppm_linear)
     #readd: polynomial_co2_ppm_predict in the above list
 
 main(dataset_name)
