@@ -69,30 +69,30 @@ def plotting_func(years, co2):
 
 # Fits a linear regression to the atmospheric CO2 concentration over time data and predicts the CO2 level from 2017 (end date of dataset) till 2030
 # @author: Victoria Baptista Da Silva
-def linear_regression(years_since_1958_list, atmospheric_co2_list):
+def linear_regression(years_list, atmospheric_co2_list):
     clean_years_since_1958_list = []
     clean_atmospheric_co2_list = []
 
-    for i in range(len(years_since_1958_list)):
-        clean_years_since_1958_list.append(years_since_1958_list[i])
+    for i in range(len(years_list)):
+        clean_years_since_1958_list.append(years_list[i])
         clean_atmospheric_co2_list.append(atmospheric_co2_list[i])
 
     linear_years = np.array(clean_years_since_1958_list)#converts into NumPy arrays
     linear_co2 = np.array(clean_atmospheric_co2_list)
     linear_years = linear_years.reshape(-1, 1)#reshapes a one-dimensional array into a two-dimensional array
 
-    model = LinearRegression()#creates a linear regression model
-    model.fit(linear_years, linear_co2)#trains model
+    model_linear = LinearRegression()#creates a linear regression model
+    model_linear.fit(linear_years, linear_co2)#trains model
 
-    linear_prediction_2030 = model.predict([[2030-1958]])#predicts atmospheric CO2 in 2030
+    linear_prediction_2030 = model_linear.predict([[2030-1958]])#predicts atmospheric CO2 in 2030
     print("The atmospheric CO2 in 2030 is predicted to be", linear_prediction_2030[0])
-    linear_co2_predict = model.predict(linear_years)
+    linear_co2_predict = model_linear.predict(linear_years)
 
-    slope=model.coef_[0]
-    intercept=model.intercept_
+    slope=model_linear.coef_[0]
+    intercept=model_linear.intercept_
     print(f"y = {slope}x + {intercept}")
 
-    r_squared=model.score(linear_years,linear_co2)
+    r_squared=model_linear.score(linear_years,linear_co2)
     print(f"R² = {r_squared}")
 
     plt.scatter(linear_years, linear_co2, label="data point")
@@ -103,42 +103,51 @@ def linear_regression(years_since_1958_list, atmospheric_co2_list):
     plt.legend()
     plt.show()
 
-    return model, model.coef_[0], model.intercept_, linear_prediction_2030[0], linear_co2_predict
+    return model_linear, model_linear.coef_[0], model_linear.intercept_, linear_prediction_2030[0], linear_co2_predict
 # linear_regression(years_since_1958, atmospheric_co2)
 
 # predicted_increase_in_CO2_per_year, modelled_CO2_ppm_in_1958, CO2_ppm_predicted_2030, predicted_CO2_ppm_since1958 = linear_regression(years_since_1958, atmospheric_co2)
 
 # Saves the cleaned data into its own CSV.
 # @author: Victoria Baptista Da Silva
-def save_results(years_list,co2_ppm_list,co2_ppm_predictions_linear):#Uses the original cleaned list (from dataset_cleaner) containing "none" for better data interpretation (indicates where a reading failed to be taken instead of just ignoring it)
+def save_results(years_list,co2_ppm_list,co2_ppm_predictions_linear, polynomial_co2_ppm_predict):#Uses the original cleaned list (from dataset_cleaner) containing "none" for better data interpretation (indicates where a reading failed to be taken instead of just ignoring it)
 #readd: polynomial predictions
     with open("results.csv", "w", newline="") as file:
         writer = csv.writer(file)
         writer.writerow(["Years since 1958","Atmospheric CO2","Linear regression predicted CO2","Polynomial regression predicted CO2"])#Writes the header for each column
 
-        for i in range(len(years_list)): #Adds each list as a its own column
-            writer.writerow([years_list[i],co2_ppm_list[i],co2_ppm_predictions_linear[i]])
-#readd: polynomial_co2_ppm_predict[i]] in the above list
+        for i in range(len(years_list)): #Adds each list as as its own column
+            writer.writerow([years_list[i],co2_ppm_list[i],co2_ppm_predictions_linear[i], polynomial_co2_ppm_predict[i]])
+#readd: in the above list
 
-def polynomial_regression(features, output, degree = 2):
+def polynomial_regression(years_list_cleaned, atmospheric_co2_list_cleaned, degree = 2):
     clean_features = []
     clean_output = []
 
     for i in range (len(clean_features)):#Does not use a row if it includes none instead of a number because a regression can only use numbers
-        if features[i] is not None and output[i] is not None:
-            clean_features.append(features[i])
-            clean_output.append(output[i])
+        if years_list_cleaned[i] is not None and atmospheric_co2_list_cleaned[i] is not None:
+            clean_features.append(years_list_cleaned[i])
+            clean_output.append(atmospheric_co2_list_cleaned[i])
 
-    x = np.array(features).reshape(-1 , 1) #Reshapes the data into a 2d array of dimensions number of samples x number of features
-    y = np.array(output) #Transforms the output list into a np array
+    x = np.array(years_list_cleaned).reshape(-1, 1) #Reshapes the data into a 2d array of dimensions number of samples x number of features
+    y = np.array(atmospheric_co2_list_cleaned) #Transforms the output list into a np array
 
     poly = PolynomialFeatures(degree=degree, include_bias=True) #Sets the degree for the polynomial regression, here 2.
 
     x_poly = poly.fit_transform(x) #Transforms x into an array of shape [X, X^2]
-    model = LinearRegression() #Assigns the model type, here it is linear since we already squared the data previously
-    model.fit(x_poly, y) #Fits a model to the quadratic data
-
-    return model #Returns a polynomial model
+    model_poly = LinearRegression() #Assigns the model type, here it is linear since we already squared the data previously
+    model_poly.fit(x_poly, y) #Fits a model to the quadratic data
+    target_2030_poly = poly.transform([[2030 - 1958]]) #Reshapes 72 into an array that works with the polynomial (see x_poly)
+    poly_prediction_2030 = model_poly.predict(target_2030_poly)[0]
+    print("The atmospheric CO2 in 2030 is predicted to be", poly_prediction_2030)
+    poly_prediction = model_poly.predict(x_poly)
+    slope_2nd_deg_poly = model_poly.coef_[2] #index 0 is the coefficient for the intercept
+    slope_1st_deg_poly = model_poly.coef_[1]
+    intercept_poly = model_poly.intercept_
+    print(f"y = {slope_2nd_deg_poly}x^2 {slope_1st_deg_poly}x + {intercept_poly}")
+    r_squared_poly = model_poly.score(x_poly, y)
+    print(f"R² = {r_squared_poly}")
+    return model_poly, slope_2nd_deg_poly, slope_1st_deg_poly, intercept_poly, poly_prediction_2030, poly_prediction  #Returns a polynomial model
 
 def mean_absolute_error(y_true, y_pred):
     absolute_error = 0 #Initializes the error to 0
@@ -195,8 +204,8 @@ def main(dataset_name):
     plotting_func(years_since_1958, atmospheric_co2)
     linear_model, predicted_increase_in_CO2_ppm, modelled_CO2_ppm_in_1958, CO2_ppm_predicted_2030_linear, predicted_CO2_ppm_linear = linear_regression(years_training, co2_training)
     # readd: polynomial_co2_ppm_predict in the above list
-    polynomial_model = polynomial_regression(years_training, co2_training)
-    #save_results(years_since_1958, atmospheric_co2, predicted_CO2_ppm_linear)
+    polynomial_model, slope_2nd_deg_poly, slope_1st_deg_poly, intercept_poly, CO2_ppm_predicted_2030_poly, predicted_CO2_ppm_poly = polynomial_regression(years_training, co2_training)
+    save_results(years_since_1958, atmospheric_co2, predicted_CO2_ppm_linear, predicted_CO2_ppm_poly)
     compare_models(linear_model, polynomial_model, years_validation, co2_validation, years_training, co2_training)
 
 
