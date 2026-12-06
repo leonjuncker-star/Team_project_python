@@ -1,7 +1,8 @@
-def save_results(clean_years_since_1958_list,clean_atmospheric_co2_list,linear_co2_predict,polynomial_co2_predict):
+"""saves results to a csv file"""
+def save_results(years_since_1958_list,atmospheric_co2_list,linear_co2_predict,polynomial_co2_predict):
     with open("results.csv", "w", newline="") as file:
         writer = csv.writer(file)
-        writer.writerow(["Years since 1958","Atmospheric CO2","Linear regression predicted CO2","Polynomial regression predicted CO2"])
+        writer.writerow(["Years since 1958","Atmospheric CO2","Linear regression predicted CO2","Polynomial regression predicted CO2"])#writes the header for each column
 
-        for i in range(len(clean_years_since_1958_list)):
-            writer.writerow([clean_years_since_1958_list[i],clean_atmospheric_co2_list[i]],linear_co2_predict[i],polynomial_co2_predict[i])
+        for i in range(len(years_since_1958_list)): #adds each list as a its own column
+            writer.writerow([years_since_1958_list[i],atmospheric_co2_list[i]],linear_co2_predict[i],polynomial_co2_predict[i])
