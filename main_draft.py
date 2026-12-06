@@ -119,14 +119,6 @@ def save_results(years_list,co2_ppm_list,co2_ppm_predictions_linear, polynomial_
 #readd: in the above list
 
 def polynomial_regression(years_list_cleaned, atmospheric_co2_list_cleaned, degree = 2):
-    clean_features = []
-    clean_output = []
-
-    for i in range (len(clean_features)):#Does not use a row if it includes none instead of a number because a regression can only use numbers
-        if years_list_cleaned[i] is not None and atmospheric_co2_list_cleaned[i] is not None:
-            clean_features.append(years_list_cleaned[i])
-            clean_output.append(atmospheric_co2_list_cleaned[i])
-
     x = np.array(years_list_cleaned).reshape(-1, 1) #Reshapes the data into a 2d array of dimensions number of samples x number of features
     y = np.array(atmospheric_co2_list_cleaned) #Transforms the output list into a np array
 
