@@ -167,10 +167,10 @@ def compare_models(linear_model, poly_model, validation_features, true_values, t
     error2 = mean_absolute_error(true_values, prediction2)
 
     plt.figure(figsize=(10, 10)) #Plots the comparison between models
-    plt.plot(training_features, training_outputs, marker="s", label="Training data")
-    plt.plot(validation_features, prediction1, marker="o", label=f"Linear model, error:{error1}")
-    plt.plot(validation_features, prediction2, marker="o", label=f"Polynomial model, error:{error2}")
-    plt.plot(validation_features, true_values, marker="o", label="Actual data")
+    plt.scatter(training_features, training_outputs, marker="s", s=4, label="Training data")
+    plt.scatter(validation_features, prediction1, marker="o", s=4, label=f"Linear model, error:{error1}")
+    plt.scatter(validation_features, prediction2, marker="o", s=4, label=f"Polynomial model, error:{error2}")
+    plt.scatter(validation_features, true_values, marker="o", s=4, label="Actual data")
     plt.title("Comparison between the two models")
     plt.xlabel("Years since 1958")
     plt.ylabel("CO2 levels (ppm)")
