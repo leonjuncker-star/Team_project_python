@@ -168,8 +168,8 @@ def compare_models(linear_model, poly_model, validation_features, true_values, t
 
     plt.figure(figsize=(10, 10)) #Plots the comparison between models
     plt.scatter(training_features, training_outputs, marker="s", s=4, label="Training data")
-    plt.scatter(validation_features, prediction1, marker="o", s=4, label=f"Linear model, error:{error1}")
-    plt.scatter(validation_features, prediction2, marker="o", s=4, label=f"Polynomial model, error:{error2}")
+    plt.scatter(validation_features, prediction1, marker="o", s=4, label=f"Linear model, error for prediction:{error1:.2f} ppm, error for training:{mean_absolute_error(training_outputs, linear_model.predict(np.array(training_features).reshape(-1,1))):.2f} ppm")
+    plt.scatter(validation_features, prediction2, marker="o", s=4, label=f"Polynomial model, error for prediction:{error2:.2f} ppm, error for training:{mean_absolute_error(training_outputs, poly_model.predict(poly.fit_transform(np.array(training_features).reshape(-1,1)))):.2f} ppm")
     plt.scatter(validation_features, true_values, marker="o", s=4, label="Actual data")
     plt.title("Comparison between the two models")
     plt.xlabel("Years since 1958")
