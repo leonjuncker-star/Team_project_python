@@ -41,10 +41,18 @@ def linear_regression(years_since_1958_list, atmospheric_co2_list):
     plt.legend()
     plt.show()
 
-    return model.coef_[0], model.intercept_, linear_prediction[0], linear_co2_predict
+    return model.coef_[0], model.intercept_, linear_prediction[0], linear_co2_predict, clean_years_since_1958_list, clean_atmospheric_co2_list
 linear_regression(years_since_1958, atmospheric_co2)
 
 linear_regression(years_since_1958,atmospheric_co2)
+
+def save_results(clean_years_since_1958_list,clean_atmospheric_co2_list,linear_co2_predict,polynomial_co2_predict):
+    with open("results.csv", "w", newline="") as file:
+        writer = csv.writer(file)
+        writer.writerow(["Years since 1958","Atmospheric CO2","Linear regression predicted CO2","Polynomial regression predicted CO2"])
+
+        for i in range(len(clean_years_since_1958_list)):
+            writer.writerow([clean_years_since_1958_list[i],clean_atmospheric_co2_list[i]],linear_co2_predict[i],polynomial_co2_predict[i])
 
 
 
