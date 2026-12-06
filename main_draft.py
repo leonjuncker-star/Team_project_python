@@ -68,15 +68,8 @@ def plotting_func(years, co2):
 # Fits a linear regression to the atmospheric CO2 concentration over time data and predicts the CO2 level from 2017 (end date of dataset) till 2030
 # @author: Victoria Baptista Da Silva
 def linear_regression(years_list, atmospheric_co2_list):
-    clean_years_since_1958_list = []
-    clean_atmospheric_co2_list = []
-
-    for i in range(len(years_list)):
-        clean_years_since_1958_list.append(years_list[i])
-        clean_atmospheric_co2_list.append(atmospheric_co2_list[i])
-
-    linear_years = np.array(clean_years_since_1958_list)#converts into NumPy arrays
-    linear_co2 = np.array(clean_atmospheric_co2_list)
+    linear_years = np.array(years_list)#converts into NumPy arrays
+    linear_co2 = np.array(atmospheric_co2_list)
     linear_years = linear_years.reshape(-1, 1)#reshapes a one-dimensional array into a two-dimensional array
 
     model_linear = LinearRegression()#creates a linear regression model
@@ -118,9 +111,9 @@ def save_results(years_list,co2_ppm_list,co2_ppm_predictions_linear, polynomial_
             writer.writerow([years_list[i],co2_ppm_list[i],co2_ppm_predictions_linear[i], polynomial_co2_ppm_predict[i]])
 #readd: in the above list
 
-def polynomial_regression(years_list_cleaned, atmospheric_co2_list_cleaned, degree = 2):
-    x = np.array(years_list_cleaned).reshape(-1, 1) #Reshapes the data into a 2d array of dimensions number of samples x number of features
-    y = np.array(atmospheric_co2_list_cleaned) #Transforms the output list into a np array
+def polynomial_regression(years_list, atmospheric_co2_list, degree = 2):
+    x = np.array(years_list).reshape(-1, 1) #Reshapes the data into a 2d array of dimensions number of samples x number of features
+    y = np.array(atmospheric_co2_list) #Transforms the output list into a np array
 
     poly = PolynomialFeatures(degree=degree) #Sets the degree for the polynomial regression, here 2.
 
