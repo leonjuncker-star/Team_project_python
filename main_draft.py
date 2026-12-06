@@ -28,8 +28,8 @@ def dataset_cleaner(dataset_name):
                     years_since_1958_list.append(years_since_1958)
             except ValueError: #Ensures a non-numerical current value doesn't cause the program to crash.
                 invalid_readings_count += 1
-                print(f"{invalid_readings_count} invalid readings detected.")
                 continue
+    print(f"{invalid_readings_count} invalid or missing readings detected.")
     return years_since_1958_list, atmospheric_co2_list
 
 # years_since_1958, atmospheric_co2 = dataset_cleaner(dataset_name)
@@ -95,21 +95,19 @@ def linear_regression(years_list, atmospheric_co2_list):
     plt.show()
 
     return model_linear, model_linear.coef_[0], model_linear.intercept_, linear_prediction_2030[0], linear_co2_predict
-# linear_regression(years_since_1958, atmospheric_co2)
+# linear_regression(years_since_1958, atmospheric_co2) ##Can delete?
 
 # predicted_increase_in_CO2_per_year, modelled_CO2_ppm_in_1958, CO2_ppm_predicted_2030, predicted_CO2_ppm_since1958 = linear_regression(years_since_1958, atmospheric_co2)
 
 # Saves the cleaned data into its own CSV.
 # @author: Victoria Baptista Da Silva
-def save_results(years_list,co2_ppm_list,co2_ppm_predictions_linear, polynomial_co2_ppm_predict):#Uses the original cleaned list (from dataset_cleaner) containing "none" for better data interpretation (indicates where a reading failed to be taken instead of just ignoring it)
-#readd: polynomial predictions
+def save_results(years_list,co2_ppm_list,co2_ppm_predictions_linear, polynomial_co2_ppm_predict):
     with open("results.csv", "w", newline="") as file:
         writer = csv.writer(file)
         writer.writerow(["Years since 1958","Atmospheric CO2","Linear regression predicted CO2","Polynomial regression predicted CO2"])#Writes the header for each column
 
-        for i in range(len(years_list)): #Adds each list as as its own column
+        for i in range(len(years_list)): #Adds each list as its own column
             writer.writerow([years_list[i],co2_ppm_list[i],co2_ppm_predictions_linear[i], polynomial_co2_ppm_predict[i]])
-#readd: in the above list
 
 def polynomial_regression(years_list, atmospheric_co2_list, degree = 2):
     x = np.array(years_list).reshape(-1, 1) #Reshapes the data into a 2d array of dimensions number of samples x number of features
@@ -124,7 +122,7 @@ def polynomial_regression(years_list, atmospheric_co2_list, degree = 2):
     poly_prediction_2030 = model_poly.predict(target_2030_poly)[0]
     print("The atmospheric CO2 in 2030 is predicted to be", poly_prediction_2030)
     poly_prediction = model_poly.predict(x_poly)
-    slope_2nd_deg_poly = model_poly.coef_[2] #index 0 is the coefficient for the intercept
+    slope_2nd_deg_poly = model_poly.coef_[2] #index 0 is the coefficient for the intercept, 1 for the 1st degree variable and 2 for the 2nd dgree variable
     slope_1st_deg_poly = model_poly.coef_[1]
     intercept_poly = model_poly.intercept_
     print(f"y = {slope_2nd_deg_poly}x^2 {slope_1st_deg_poly}x + {intercept_poly}")
@@ -190,9 +188,9 @@ def main(dataset_name):
     years_since_1958, atmospheric_co2 = dataset_cleaner(dataset_name)
     years_training, co2_training, years_validation, co2_validation = data_split(years_since_1958, atmospheric_co2, 0.8)
     plotting_func(years_since_1958, atmospheric_co2)
-    linear_model, predicted_increase_in_CO2_ppm, modelled_CO2_ppm_in_1958, CO2_ppm_predicted_2030_linear, predicted_CO2_ppm_linear = linear_regression(years_training, co2_training)
+    linear_model, predicted_increase_in_co2_ppm, modelled_co2_ppm_in_1958, co2_ppm_predicted_2030_linear, predicted_co2_ppm_linear = linear_regression(years_training, co2_training)
     # readd: polynomial_co2_ppm_predict in the above list
-    polynomial_model, slope_2nd_deg_poly, slope_1st_deg_poly, intercept_poly, CO2_ppm_predicted_2030_poly, predicted_CO2_ppm_poly = polynomial_regression(years_training, co2_training)
+    polynomial_model, slope_2nd_deg_poly, slope_1st_deg_poly, intercept_poly, co2_ppm_predicted_2030_poly, predicted_co2_ppm_poly = polynomial_regression(years_training, co2_training)
     whole_linear, whole_polynomial = whole_data(years_since_1958, linear_model, polynomial_model)
     save_results(years_since_1958, atmospheric_co2, whole_linear, whole_polynomial)
     compare_models(linear_model, polynomial_model, years_validation, co2_validation, years_training, co2_training)
