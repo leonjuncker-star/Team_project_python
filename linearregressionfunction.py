@@ -39,7 +39,7 @@ def linear_regression(years_since_1958_list, atmospheric_co2_list):
     plt.xlabel("Years since 1958")
     plt.ylabel("Atmospheric CO2 (ppm)")
     plt.legend()
-    plt.savefig("Linear_regression_graph.png", dpi=150, bbox_inches="tight"),
+    plt.savefig("Linear_regression_graph.png", dpi=150, bbox_inches="tight")#Saves graph 
     plt.show()
 
     
