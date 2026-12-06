@@ -10,19 +10,19 @@ def linear_regression(years_since_1958_list, atmospheric_co2_list):
     clean_years_since_1958_list = []
     clean_atmospheric_co2_list = []
 
-    for i in range (len(years_since_1958_list)):#does not use a row if it includes none instead of a number because a regression can only use numbers
+    for i in range (len(years_since_1958_list)):#Does not use a row if it includes none instead of a number because a regression can only use numbers
         if years_since_1958_list[i] is not None and atmospheric_co2_list[i] is not None:
             clean_years_since_1958_list.append(years_since_1958_list[i])
             clean_atmospheric_co2_list.append(atmospheric_co2_list[i])
 
-    linear_years = np.array(clean_years_since_1958_list)#converst into NumPy arrays
+    linear_years = np.array(clean_years_since_1958_list)#Converts into NumPy arrays
     linear_co2 = np.array(clean_atmospheric_co2_list)
-    linear_years = linear_years.reshape(-1, 1)#reshapes a one-dimensional array into a two-dimensional array
+    linear_years = linear_years.reshape(-1, 1)#Reshapes a one-dimensional array into a two-dimensional array
 
-    model = LinearRegression()#creates a linear regression model
-    model.fit(linear_years, linear_co2)#trains model
+    model = LinearRegression()#Creates a linear regression model
+    model.fit(linear_years, linear_co2)#Trains model
 
-    linear_prediction = model.predict([[2030-1958]])#predicts atmospheric CO2 in 2030
+    linear_prediction = model.predict([[2030-1958]])#Predicts atmospheric CO2 in 2030
     print("The atmospheric CO2 in 2030 is predicted to be", linear_prediction[0])
     linear_co2_predict = model.predict(linear_years)
 
