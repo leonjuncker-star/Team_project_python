@@ -1,4 +1,8 @@
-"""Finalised final project file: Atmospheric CO2 concentration analyzer and predictor | @authors: Léon Juncker, Victoria Baptista Da Silva and Vasile Rosu"""
+"""
+Finalised final project file: Atmospheric CO2 concentration analyzer and predictor 
+@authors: Léon Juncker, Victoria Baptista Da Silva and Vasile Rosu
+Date: 2026/12/07
+"""
 # Importing necessary libraries
 import csv
 import matplotlib.pyplot as plt #Don't forget to run "pip install matplotlib/seaborn" for all libraries that aren't installed".
@@ -104,7 +108,7 @@ def save_results(years_list,co2_ppm_list,co2_ppm_predictions_linear, co2_ppm_pre
         for i in range(len(years_list)): #Adds each list as its own column
             writer.writerow([years_list[i],co2_ppm_list[i],co2_ppm_predictions_linear[i], co2_ppm_predict_polynomial[i]])
 
-""" Fits a linear regression to the atmospheric CO2 concentration over time data and predicts the CO2 level from 2017 (end date of dataset) till 2030"""
+""" Fits a polynomial regression to the atmospheric CO2 concentration over time data and predicts the CO2 level from 2017 (end date of dataset) till 2030"""
 # @author: Vasile Rosu
 def polynomial_regression(years_list, atmospheric_co2_list, degree = 2):
     x = np.array(years_list).reshape(-1, 1) #Reshapes the data into a 2d array of dimensions number of samples x number of features
@@ -145,6 +149,8 @@ def polynomial_regression(years_list, atmospheric_co2_list, degree = 2):
     
     return model_poly, slope_2nd_deg_poly, slope_1st_deg_poly, intercept_poly, poly_prediction_2030, poly_prediction  #Returns a polynomial model
 
+"""  """
+# @author: Vasile Rosu
 def mean_absolute_error(y_true, y_pred):
     absolute_error = 0 #Initializes the error to 0
     for i in range(len(y_true)): #Takes every item from the true output list
@@ -153,6 +159,7 @@ def mean_absolute_error(y_true, y_pred):
     mae = absolute_error/len(y_true) #Calculates the mean error
     return mae
 
+# @author: Vasile Rosu
 def data_split(list1, list2, training_size):
     if len(list1) != len(list2):  # dimensions must match for same size sets
         raise ValueError
