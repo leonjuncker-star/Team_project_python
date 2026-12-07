@@ -1,5 +1,5 @@
 """
-Finalised final project file: Atmospheric CO2 concentration analyzer and predictor 
+Finalised final project file: Atmospheric CO2 concentration analyzer and predictor
 @authors: Léon Juncker, Victoria Baptista Da Silva and Vasile Rosu
 Date: 2026/12/07
 """
@@ -37,7 +37,6 @@ def dataset_cleaner(dataset_name):
     return years_since_1958_list, atmospheric_co2_list
 
 """ Plots 3 types of functions (line, scatter and density) based off the atmospheric CO2 concentration data"""
-# @author: Léon Juncker
 def plotting_func(years, co2):
     plt.figure(figsize=(10, 10))
     plt.plot(years, co2, marker="none", label="Measured atmospheric PPM") #Data density
@@ -65,7 +64,6 @@ def plotting_func(years, co2):
     plt.show()
 
 """ Fits a linear regression to the atmospheric CO2 concentration over time data and predicts the CO2 level from 2017 (end date of dataset) till 2030"""
-# @author: Victoria Baptista Da Silva
 def linear_regression(years_list, atmospheric_co2_list):
     linear_years = np.array(years_list)#converts into NumPy arrays
     linear_co2 = np.array(atmospheric_co2_list)
@@ -94,10 +92,9 @@ def linear_regression(years_list, atmospheric_co2_list):
     plt.legend()
     plt.show()
 
-    return model_linear, model_linear.coef_[0], model_linear.intercept_, linear_prediction_2030[0], linear_co2_predict
+    return model_linear, linear_prediction_2030[0], linear_co2_predict
 
 """ Saves the cleaned data into its own CSV."""
-# @author: Victoria Baptista Da Silva
 def save_results(years_list,co2_ppm_list,co2_ppm_predictions_linear, co2_ppm_predict_polynomial):
     with open("results.csv", "w", newline="") as file:
         writer = csv.writer(file)
@@ -107,7 +104,6 @@ def save_results(years_list,co2_ppm_list,co2_ppm_predictions_linear, co2_ppm_pre
             writer.writerow([years_list[i],co2_ppm_list[i],co2_ppm_predictions_linear[i], co2_ppm_predict_polynomial[i]])
 
 """ Fits a polynomial regression to the atmospheric CO2 concentration over time data and predicts the CO2 level from 2017 (end date of dataset) till 2030"""
-# @author: Vasile Rosu
 def polynomial_regression(years_list, atmospheric_co2_list, degree = 2):
     x = np.array(years_list).reshape(-1, 1) #Reshapes the data into a 2d array of dimensions number of samples x number of features
     y = np.array(atmospheric_co2_list) #Transforms the output list into a np array
@@ -144,11 +140,10 @@ def polynomial_regression(years_list, atmospheric_co2_list, degree = 2):
     plt.grid()
     plt.legend()
     plt.show()
-    
-    return model_poly, slope_2nd_deg_poly, slope_1st_deg_poly, intercept_poly, poly_prediction_2030, poly_prediction  #Returns a polynomial model
+
+    return model_poly, poly_prediction_2030, poly_prediction  #Returns a polynomial model
 
 """ Calculates the MAE """
-# @author: Vasile Rosu
 def mean_absolute_error(y_true, y_pred):
     absolute_error = 0 #Initializes the error to 0
     for i in range(len(y_true)): #Takes every item from the true output list
@@ -158,7 +153,6 @@ def mean_absolute_error(y_true, y_pred):
     return mae
 
 """" Splits the data in training and validation sets """
-# @author: Vasile Rosu
 def data_split(list1, list2, training_size):
     if len(list1) != len(list2):  # dimensions must match for same size sets
         raise ValueError
@@ -173,7 +167,6 @@ def data_split(list1, list2, training_size):
     return training1, training2, validation1, validation2
 
 """ Compares two different models, creates a graph and outputs  the mean absolute error """
-# @author: Vasile Rosu
 def compare_models(linear_model, poly_model, validation_features, true_values, training_features, training_outputs):
     validation_features = validation_features.reshape(-1, 1)
 
@@ -212,8 +205,8 @@ def main(dataset_name):
     years_since_1958, atmospheric_co2 = dataset_cleaner(dataset_name)
     years_training, co2_training, years_validation, co2_validation = data_split(years_since_1958, atmospheric_co2, 0.8)
     plotting_func(years_since_1958, atmospheric_co2)
-    linear_model, predicted_increase_in_co2_ppm, modelled_co2_ppm_in_1958, co2_ppm_predicted_2030_linear, predicted_co2_ppm_linear = linear_regression(years_training, co2_training)
-    polynomial_model, slope_2nd_deg_poly, slope_1st_deg_poly, intercept_poly, co2_ppm_predicted_2030_poly, predicted_co2_ppm_poly = polynomial_regression(years_training, co2_training)
+    linear_model, co2_ppm_predicted_2030_linear, predicted_co2_ppm_linear = linear_regression(years_training, co2_training)
+    polynomial_model, co2_ppm_predicted_2030_poly, predicted_co2_ppm_poly = polynomial_regression(years_training, co2_training)
     whole_linear, whole_polynomial = whole_data(years_since_1958, linear_model, polynomial_model)
     save_results(years_since_1958, atmospheric_co2, whole_linear, whole_polynomial)
     compare_models(linear_model, polynomial_model, years_validation, co2_validation, years_training, co2_training)
