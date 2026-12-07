@@ -110,11 +110,6 @@ def polynomial_regression(years_list, atmospheric_co2_list, degree = 2):
 
     poly = PolynomialFeatures(degree=degree) #Sets the degree for the polynomial regression, here 2.
 
-    x = np.array(years_list).reshape(-1, 1) #Reshapes the data into a 2d array of dimensions number of samples x number of features
-    y = np.array(atmospheric_co2_list) #Transforms the output list into a np array
-
-    poly = PolynomialFeatures(degree=degree) #Sets the degree for the polynomial regression, here 2.
-
     x_poly = poly.fit_transform(x) #Transforms x into an array of shape [X, X^2]
     model_poly = LinearRegression() #Assigns the model type, here it is linear since we already squared the data previously
     model_poly.fit(x_poly, y) #Fits a model to the quadratic data
