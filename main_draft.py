@@ -35,7 +35,7 @@ def dataset_cleaner(dataset_name):
 # years_since_1958, atmospheric_co2 = dataset_cleaner(dataset_name)
 # print(dataset_cleaner(dataset_name))
 
-# Plots 3 types of functions (line, scatter and density) based off the atmospheric CO2 concentration data
+""" Plots 3 types of functions (line, scatter and density) based off the atmospheric CO2 concentration data"""
 # @author: Léon Juncker
 def plotting_func(years, co2):
     plt.figure(figsize=(10, 10))
@@ -65,7 +65,7 @@ def plotting_func(years, co2):
 
 # plotting_func(years_since_1958,atmospheric_co2)
 
-# Fits a linear regression to the atmospheric CO2 concentration over time data and predicts the CO2 level from 2017 (end date of dataset) till 2030
+""" Fits a linear regression to the atmospheric CO2 concentration over time data and predicts the CO2 level from 2017 (end date of dataset) till 2030"""
 # @author: Victoria Baptista Da Silva
 def linear_regression(years_list, atmospheric_co2_list):
     linear_years = np.array(years_list)#converts into NumPy arrays
@@ -100,7 +100,7 @@ def linear_regression(years_list, atmospheric_co2_list):
 
 # predicted_increase_in_CO2_per_year, modelled_CO2_ppm_in_1958, CO2_ppm_predicted_2030, predicted_CO2_ppm_since1958 = linear_regression(years_since_1958, atmospheric_co2)
 
-# Saves the cleaned data into its own CSV.
+""" Saves the cleaned data into its own CSV."""
 # @author: Victoria Baptista Da Silva
 def save_results(years_list,co2_ppm_list,co2_ppm_predictions_linear, co2_ppm_predict_polynomial):
     with open("results.csv", "w", newline="") as file:
