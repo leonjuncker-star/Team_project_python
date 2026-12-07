@@ -32,9 +32,6 @@ def dataset_cleaner(dataset_name):
     print(f"{invalid_readings_count} invalid or missing readings detected.")
     return years_since_1958_list, atmospheric_co2_list
 
-# years_since_1958, atmospheric_co2 = dataset_cleaner(dataset_name)
-# print(dataset_cleaner(dataset_name))
-
 """ Plots 3 types of functions (line, scatter and density) based off the atmospheric CO2 concentration data"""
 # @author: Léon Juncker
 def plotting_func(years, co2):
@@ -96,9 +93,6 @@ def linear_regression(years_list, atmospheric_co2_list):
     plt.show()
 
     return model_linear, model_linear.coef_[0], model_linear.intercept_, linear_prediction_2030[0], linear_co2_predict
-# linear_regression(years_since_1958, atmospheric_co2) ##Can delete?
-
-# predicted_increase_in_CO2_per_year, modelled_CO2_ppm_in_1958, CO2_ppm_predicted_2030, predicted_CO2_ppm_since1958 = linear_regression(years_since_1958, atmospheric_co2)
 
 """ Saves the cleaned data into its own CSV."""
 # @author: Victoria Baptista Da Silva
