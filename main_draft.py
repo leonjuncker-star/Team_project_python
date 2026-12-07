@@ -159,6 +159,7 @@ def mean_absolute_error(y_true, y_pred):
     mae = absolute_error/len(y_true) #Calculates the mean error
     return mae
 
+"""" Splits the data in training and validation sets """
 # @author: Vasile Rosu
 def data_split(list1, list2, training_size):
     if len(list1) != len(list2):  # dimensions must match for same size sets
@@ -173,7 +174,8 @@ def data_split(list1, list2, training_size):
     validation2 = np.array(list2[index:])
     return training1, training2, validation1, validation2
 
-"""Compares two different models, creates a graph and outputs  the mean absolute error"""
+""" Compares two different models, creates a graph and outputs  the mean absolute error """
+# @author: Vasile Rosu
 def compare_models(linear_model, poly_model, validation_features, true_values, training_features, training_outputs):
     validation_features = validation_features.reshape(-1, 1)
 
@@ -200,6 +202,8 @@ def compare_models(linear_model, poly_model, validation_features, true_values, t
 
     return error1, error2
 
+""" Outputs the predictions for the whole range of time values """
+# @author: Vasile Rosu
 def whole_data(features, linear_model, poly_model):
     x = np.array(features).reshape(-1, 1)
     poly = PolynomialFeatures(degree=2)
