@@ -110,6 +110,8 @@ def save_results(years_list,co2_ppm_list,co2_ppm_predictions_linear, co2_ppm_pre
         for i in range(len(years_list)): #Adds each list as its own column
             writer.writerow([years_list[i],co2_ppm_list[i],co2_ppm_predictions_linear[i], co2_ppm_predict_polynomial[i]])
 
+""" Fits a linear regression to the atmospheric CO2 concentration over time data and predicts the CO2 level from 2017 (end date of dataset) till 2030"""
+# @author: Vasile Rosu
 def polynomial_regression(years_list, atmospheric_co2_list, degree = 2):
     x = np.array(years_list).reshape(-1, 1) #Reshapes the data into a 2d array of dimensions number of samples x number of features
     y = np.array(atmospheric_co2_list) #Transforms the output list into a np array
@@ -208,7 +210,6 @@ def main(dataset_name):
     years_training, co2_training, years_validation, co2_validation = data_split(years_since_1958, atmospheric_co2, 0.8)
     plotting_func(years_since_1958, atmospheric_co2)
     linear_model, predicted_increase_in_co2_ppm, modelled_co2_ppm_in_1958, co2_ppm_predicted_2030_linear, predicted_co2_ppm_linear = linear_regression(years_training, co2_training)
-    # readd: polynomial_co2_ppm_predict in the above list
     polynomial_model, slope_2nd_deg_poly, slope_1st_deg_poly, intercept_poly, co2_ppm_predicted_2030_poly, predicted_co2_ppm_poly = polynomial_regression(years_training, co2_training)
     whole_linear, whole_polynomial = whole_data(years_since_1958, linear_model, polynomial_model)
     save_results(years_since_1958, atmospheric_co2, whole_linear, whole_polynomial)
