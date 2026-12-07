@@ -64,8 +64,6 @@ def plotting_func(years, co2):
     plt.grid(True)
     plt.show()
 
-# plotting_func(years_since_1958,atmospheric_co2)
-
 """ Fits a linear regression to the atmospheric CO2 concentration over time data and predicts the CO2 level from 2017 (end date of dataset) till 2030"""
 # @author: Victoria Baptista Da Silva
 def linear_regression(years_list, atmospheric_co2_list):
@@ -149,7 +147,7 @@ def polynomial_regression(years_list, atmospheric_co2_list, degree = 2):
     
     return model_poly, slope_2nd_deg_poly, slope_1st_deg_poly, intercept_poly, poly_prediction_2030, poly_prediction  #Returns a polynomial model
 
-"""  """
+""" Calculates the MAE """
 # @author: Vasile Rosu
 def mean_absolute_error(y_true, y_pred):
     absolute_error = 0 #Initializes the error to 0
