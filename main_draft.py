@@ -148,18 +148,18 @@ def mean_absolute_error(y_true, y_pred):
     return mae
 
 """" Splits the data in training and validation sets """
-def data_split(list1, list2, training_size):
-    if len(list1) != len(list2):  # dimensions must match for same size sets
+def data_split(x_data, y_data, training_size):
+    if len(x_data) != len(y_data):  # dimensions must match for same size sets
         raise ValueError
 
-    index = int(len(list1) * training_size) #Finds the cutoff index
+    index = int(len(x_data) * training_size) #Finds the cutoff index
 
-    training1 = np.array(list1[:index]) #Splits the data into 2 sets
-    training2 = np.array(list2[:index])
+    training_x = np.array(x_data[:index]) #Splits the data into 2 sets
+    training_y = np.array(y_data[:index])
 
-    validation1 = np.array(list1[index:])
-    validation2 = np.array(list2[index:])
-    return training1, training2, validation1, validation2
+    validation_x = np.array(x_data[index:])
+    validation_y = np.array(y_data[index:])
+    return training_x, training_y, validation_x, validation_y
 
 """ Compares two different models, creates a graph and outputs the mean absolute error """
 def compare_models(linear_model, poly_model, validation_features, true_values, training_features, training_outputs):
