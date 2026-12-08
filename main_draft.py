@@ -176,8 +176,8 @@ def compare_models(linear_model, poly_model, validation_features, true_values, t
 
     plt.figure(figsize=(10, 10)) #Plots the comparison between models
     plt.scatter(training_features, training_outputs, marker="s", s=4, label="Training data")
-    plt.scatter(validation_features, prediction1, marker="o", s=4, label=f"Linear model, error for prediction:{error1:.2f} ppm, error for training:{mean_absolute_error(training_outputs, linear_model.predict(np.array(training_features).reshape(-1,1))):.2f} ppm")
-    plt.scatter(validation_features, prediction2, marker="o", s=4, label=f"Polynomial model, error for prediction:{error2:.2f} ppm, error for training:{mean_absolute_error(training_outputs, poly_model.predict(poly.fit_transform(np.array(training_features).reshape(-1,1)))):.2f} ppm")
+    plt.scatter(validation_features, prediction1, marker="o", s=4, label=f"Linear model, average error for prediction:{error1:.2f} ppm, average error for training:{mean_absolute_error(training_outputs, linear_model.predict(np.array(training_features).reshape(-1,1))):.2f} ppm")
+    plt.scatter(validation_features, prediction2, marker="o", s=4, label=f"Polynomial model, average error for prediction:{error2:.2f} ppm, average error for training:{mean_absolute_error(training_outputs, poly_model.predict(poly.fit_transform(np.array(training_features).reshape(-1,1)))):.2f} ppm")
     plt.scatter(validation_features, true_values, marker="o", s=4, label="Actual data")
     plt.title("Comparison between the two models")
     plt.xlabel("Years since 1958")
@@ -189,7 +189,6 @@ def compare_models(linear_model, poly_model, validation_features, true_values, t
     return error1, error2
 
 """ Outputs the predictions for the whole range of time values """
-# @author: Vasile Rosu
 def whole_data(features, linear_model, poly_model):
     x = np.array(features).reshape(-1, 1)
     poly = PolynomialFeatures(degree=2)
