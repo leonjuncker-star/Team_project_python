@@ -7,10 +7,10 @@ def data_split(list1, list2, training_size):
 
     index = int(len(list1) * training_size) #Finds the cutoff index
 
-    training1 = np.array(list1[index:]) #Splits the data into 2 sets
-    training2 = np.array(list2[index:])
+    training1 = np.array(list1[:index]) #Splits the data into 2 sets
+    training2 = np.array(list2[:index])
 
-    validation1 = np.array(list1[:index])
-    validation2 = np.array(list2[:index])
+    validation1 = np.array(list1[index:])
+    validation2 = np.array(list2[index:])
 
     return training1, training2, validation1, validation2
