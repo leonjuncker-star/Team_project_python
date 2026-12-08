@@ -91,7 +91,6 @@ def linear_regression(years_list, atmospheric_co2_list):
     plt.grid()
     plt.legend()
     plt.show()
-
     return model_linear, linear_prediction_2030[0], linear_co2_predict
 
 """ Saves the cleaned data into its own CSV."""
@@ -135,7 +134,6 @@ def polynomial_regression(years_list, atmospheric_co2_list, degree = 2):
     plt.grid()
     plt.legend()
     plt.show()
-
     return model_poly, poly_prediction_2030, poly_prediction  #Returns a polynomial model
 
 """ Calculates the MAE """
@@ -185,7 +183,6 @@ def compare_models(linear_model, poly_model, validation_features, true_values, t
     plt.grid(True)
     plt.legend()
     plt.show()
-
     return error1, error2
 
 """ Outputs the predictions for the whole range of time values """
