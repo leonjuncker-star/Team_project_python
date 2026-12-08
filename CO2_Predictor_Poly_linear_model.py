@@ -12,6 +12,8 @@ from sklearn.linear_model import LinearRegression
 from sklearn.preprocessing import PolynomialFeatures
 
 def dataset_cleaner(dataset_name):
+    """ Checks for missing values and removes the matching related values """
+    
     years_since_1958_list = []
     atmospheric_co2_list = []
     invalid_readings_count = 0
@@ -36,8 +38,9 @@ def dataset_cleaner(dataset_name):
     print(f"{invalid_readings_count} invalid or missing readings detected.") #Counts the number of readings with invalid or missing values.
     return years_since_1958_list, atmospheric_co2_list
 
-""" Plots 3 types of plots (line, scatter and density) based off the atmospheric CO2 concentration data"""
 def plotting_func(years, co2):
+    """ Plots 3 types of plots (line, scatter and density) based off the atmospheric CO2 concentration data"""
+
     plt.figure(figsize=(10, 10)) #Consistent figure size for all 3 plots.
     plt.plot(years, co2, marker="none", label="Measured atmospheric PPM") #Data density
     plt.title("Atmospheric CO2 Concentration (in ppm) as a function of years since 1958")
@@ -63,8 +66,9 @@ def plotting_func(years, co2):
     plt.grid(True)
     plt.show()
 
-""" Fits a linear regression to the atmospheric CO2 concentration over time data and predicts the CO2 level from 2017 (end date of dataset) and one point in 2030"""
 def linear_regression(years_list, atmospheric_co2_list):
+    """ Fits a linear regression to the atmospheric CO2 concentration over time data and predicts the CO2 level from 2017 (end date of dataset) and one point in 2030"""
+    
     linear_years = np.array(years_list)#converts into NumPy arrays
     linear_co2 = np.array(atmospheric_co2_list)
     linear_years = linear_years.reshape(-1, 1)#reshapes a one-dimensional array into a two-dimensional array
@@ -93,8 +97,9 @@ def linear_regression(years_list, atmospheric_co2_list):
     plt.show()
     return model_linear, linear_prediction_2030[0], linear_co2_predict
 
-""" Saves the cleaned data into its own CSV."""
 def save_results(years_list,co2_ppm_list,co2_ppm_predictions_linear, co2_ppm_predict_polynomial):
+    """ Saves the cleaned data into its own CSV."""
+    
     with open("Results.csv", "w", newline="") as file:
         writer = csv.writer(file)
         writer.writerow(["Years since 1958","Atmospheric CO2","Linear regression predicted CO2","Polynomial regression predicted CO2"])#Writes the header for each column
@@ -102,8 +107,9 @@ def save_results(years_list,co2_ppm_list,co2_ppm_predictions_linear, co2_ppm_pre
         for i in range(len(years_list)): #Adds each list as its own column
             writer.writerow([years_list[i],co2_ppm_list[i],co2_ppm_predictions_linear[i], co2_ppm_predict_polynomial[i]])
 
-""" Fits a polynomial regression to the atmospheric CO2 concentration over time data and predicts the CO2 level from 2017 (end date of dataset) and one point in 2030"""
 def polynomial_regression(years_list, atmospheric_co2_list, degree = 2):
+    """ Fits a polynomial regression to the atmospheric CO2 concentration over time data and predicts the CO2 level from 2017 (end date of dataset) and one point in 2030"""
+
     x = np.array(years_list).reshape(-1, 1) #Reshapes the data into a 2d array of dimensions number of samples x number of features
     y = np.array(atmospheric_co2_list) #Transforms the output list into a np array
 
@@ -136,8 +142,9 @@ def polynomial_regression(years_list, atmospheric_co2_list, degree = 2):
     plt.show()
     return model_poly, poly_prediction_2030, poly_prediction  #Returns a polynomial model
 
-""" Calculates the MAE """
 def mean_absolute_error(y_true, y_pred):
+    """ Calculates the MAE """
+    
     absolute_error = 0 #Initializes the error to 0
     for i in range(len(y_true)): #Takes every item from the true output list
         absolute_error += abs(y_true[i] - y_pred[i]) #Applies the absolute error formula
@@ -145,8 +152,9 @@ def mean_absolute_error(y_true, y_pred):
     mae = absolute_error/len(y_true) #Calculates the mean error
     return mae
 
-"""" Splits the data in training and validation sets """
 def data_split(x_data, y_data, training_size):
+    """" Splits the data in training and validation sets """
+    
     if len(x_data) != len(y_data):  # dimensions must match for same size sets
         raise ValueError
 
@@ -159,13 +167,14 @@ def data_split(x_data, y_data, training_size):
     validation_y = np.array(y_data[index:])
     return training_x, training_y, validation_x, validation_y
 
-""" Compares two different models, creates a graph and outputs the mean absolute error """
 def compare_models(linear_model, poly_model, validation_features, true_values, training_features, training_outputs):
+    """ Compares two different models, creates a graph and outputs the mean absolute error """
+    
     validation_features = validation_features.reshape(-1, 1)
-
     prediction1 = linear_model.predict(validation_features) #Uses the models to predict the validation output
 
     poly = PolynomialFeatures(degree=2) #Sets the degree for the polynomial regression, here 2.
+
     validation_features_poly = poly.fit_transform(validation_features)
     prediction2 = poly_model.predict(validation_features_poly)
 
@@ -185,8 +194,9 @@ def compare_models(linear_model, poly_model, validation_features, true_values, t
     plt.show()
     return error1, error2
 
-""" Outputs the predictions for the whole range of time values """
 def whole_data(features, linear_model, poly_model):
+    """ Outputs the predictions for the whole range of time values """
+
     x = np.array(features).reshape(-1, 1)
     poly = PolynomialFeatures(degree=2)
     x_poly = poly.fit_transform(x)
