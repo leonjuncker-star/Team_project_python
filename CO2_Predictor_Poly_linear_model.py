@@ -95,7 +95,7 @@ def linear_regression(years_list, atmospheric_co2_list):
 
 """ Saves the cleaned data into its own CSV."""
 def save_results(years_list,co2_ppm_list,co2_ppm_predictions_linear, co2_ppm_predict_polynomial):
-    with open("results.csv", "w", newline="") as file:
+    with open("Results.csv", "w", newline="") as file:
         writer = csv.writer(file)
         writer.writerow(["Years since 1958","Atmospheric CO2","Linear regression predicted CO2","Polynomial regression predicted CO2"])#Writes the header for each column
 
