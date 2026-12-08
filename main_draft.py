@@ -15,15 +15,15 @@ def dataset_cleaner(dataset_name):
     years_since_1958_list = []
     atmospheric_co2_list = []
     invalid_readings_count = 0
-    path = f'data/{dataset_name}' #Document should be within the same directory as PyCharm.
+    path = f'data/{dataset_name}' #Document should be within the same directory as PyCharm, in a data folder.
     with open(path, "r", newline="") as file:
         reader = csv.reader(file)
         next(reader)
         for row in reader:
             try:
-                years_since_1958 = (float(row[2]) - 1958)
+                years_since_1958 = (float(row[2]) - 1958) #Starting the # of years at 0 prevents the data from being compressed on the graph (x-axis starting at 0).
                 atmospheric_co2 = float(row[3])
-                if years_since_1958 == "" or years_since_1958 < 0 or years_since_1958 > 100:
+                if years_since_1958 == "" or years_since_1958 < 0 or years_since_1958 > 70: #Cutoff of 2028 for valid results (depending on when this code is evaluated, 2027 could be a possible date for the dataset).
                     raise ValueError
                 elif atmospheric_co2 == "" or atmospheric_co2 == "not_recorded" or atmospheric_co2 > 500 or atmospheric_co2 < 150: #Atmospheric Co2 has never reached under 150 ppm and never over 500ppm in the last 1 million years.
                     raise ValueError
@@ -33,12 +33,12 @@ def dataset_cleaner(dataset_name):
             except ValueError: #Ensures a non-numerical current value doesn't cause the program to crash.
                 invalid_readings_count += 1
                 continue
-    print(f"{invalid_readings_count} invalid or missing readings detected.")
+    print(f"{invalid_readings_count} invalid or missing readings detected.") #Counts the number of readings with invalid or missing values.
     return years_since_1958_list, atmospheric_co2_list
 
-""" Plots 3 types of functions (line, scatter and density) based off the atmospheric CO2 concentration data"""
+""" Plots 3 types of plots (line, scatter and density) based off the atmospheric CO2 concentration data"""
 def plotting_func(years, co2):
-    plt.figure(figsize=(10, 10))
+    plt.figure(figsize=(10, 10)) #Consistent figure size for all 3 plots.
     plt.plot(years, co2, marker="none", label="Measured atmospheric PPM") #Data density
     plt.title("Atmospheric CO2 Concentration (in ppm) as a function of years since 1958")
     plt.xlabel("Years since 1958")
@@ -58,8 +58,8 @@ def plotting_func(years, co2):
 
     sns.kdeplot(co2)
     plt.title("Atmospheric CO2 Concentration (in ppm) measurement density")
-    plt.xlabel("Atmospheric CO2 (in PPM)")
-    plt.ylabel("Density of Atmospheric CO2 Concentration (in PPM) measurement")
+    plt.xlabel("Atmospheric CO2 (in ppm)")
+    plt.ylabel("Density of Atmospheric CO2 Concentration (in ppm) measurement")
     plt.grid(True)
     plt.show()
 
@@ -119,7 +119,7 @@ def polynomial_regression(years_list, atmospheric_co2_list, degree = 2):
     print("The atmospheric CO2 in 2030 is predicted to be", poly_prediction_2030, "by the polynomial model")
 
     poly_prediction = model_poly.predict(x_poly)
-    slope_2nd_deg_poly = model_poly.coef_[2] #index 0 is the coefficient for the intercept
+    slope_2nd_deg_poly = model_poly.coef_[2] #Index 0 is the coefficient for the intercept
     slope_1st_deg_poly = model_poly.coef_[1]
     intercept_poly = model_poly.intercept_
     print(f"y = {slope_2nd_deg_poly}x^2 {slope_1st_deg_poly}x + {intercept_poly}")
@@ -161,7 +161,7 @@ def data_split(list1, list2, training_size):
     validation2 = np.array(list2[index:])
     return training1, training2, validation1, validation2
 
-""" Compares two different models, creates a graph and outputs  the mean absolute error """
+""" Compares two different models, creates a graph and outputs the mean absolute error """
 def compare_models(linear_model, poly_model, validation_features, true_values, training_features, training_outputs):
     validation_features = validation_features.reshape(-1, 1)
 
