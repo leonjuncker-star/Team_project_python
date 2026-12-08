@@ -118,22 +118,23 @@ def linear_regression(years_since_1958_list, atmospheric_co2_list):
 
 # Saves the cleaned data into its own CSV.
 # @author: Victoria Baptista Da Silva
-def save_results(years_list,co2_ppm_list,co2_ppm_predictions_linear,polynomial_co2_ppm_predict):#Uses the original cleaned list (from dataset_cleaner) containing "none" for better data interpretation (indicates where a reading failed to be taken instead of just ignoring it)
+def save_results(years_list,co2_ppm_list,co2_ppm_predictions_linear):#Uses the original cleaned list (from dataset_cleaner) containing "none" for better data interpretation (indicates where a reading failed to be taken instead of just ignoring it)
+#readd: polynomial predictions
     with open("results.csv", "w", newline="") as file:
         writer = csv.writer(file)
         writer.writerow(["Years since 1958","Atmospheric CO2","Linear regression predicted CO2","Polynomial regression predicted CO2"])#Writes the header for each column
 
         for i in range(len(years_list)): #Adds each list as a its own column
-            writer.writerow(years_since_1958_list[i],atmospheric_co2_list[i],linear_co2_predict[i],polynomial_co2_predict[i])
-       
-
+            writer.writerow([years_list[i],co2_ppm_list[i],co2_ppm_predictions_linear[i]])
+#readd: polynomial_co2_ppm_predict[i]] in the above list
 
 def main(dataset_name):
     years_since_1958, atmospheric_co2 = dataset_cleaner(dataset_name)
     plotting_func(years_since_1958, atmospheric_co2)
-    predicted_increase_in_CO2_ppm, modelled_CO2_ppm_in_1958, CO2_ppm_predicted_2030_linear, predicted_CO2_ppm_polynomial = linear_regression(years_since_1958, atmospheric_co2)
-    save_results(years_since_1958, atmospheric_co2, CO2_ppm_predicted_2030_linear, predicted_CO2_ppm_polynomial)
-
+    predicted_increase_in_CO2_ppm, modelled_CO2_ppm_in_1958, CO2_ppm_predicted_2030_linear, predicted_CO2_ppm_linear = linear_regression(years_since_1958, atmospheric_co2)
+    # readd: polynomial_co2_ppm_predict in the above list
+    save_results(years_since_1958, atmospheric_co2, predicted_CO2_ppm_linear)
+    #readd: polynomial_co2_ppm_predict in the above list
 
 main(dataset_name)
 
