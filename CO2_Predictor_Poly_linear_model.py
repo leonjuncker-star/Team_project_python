@@ -63,7 +63,7 @@ def plotting_func(years, co2):
     plt.grid(True)
     plt.show()
 
-""" Fits a linear regression to the atmospheric CO2 concentration over time data and predicts the CO2 level from 2017 (end date of dataset) till 2030"""
+""" Fits a linear regression to the atmospheric CO2 concentration over time data and predicts the CO2 level from 2017 (end date of dataset) and one point in 2030"""
 def linear_regression(years_list, atmospheric_co2_list):
     linear_years = np.array(years_list)#converts into NumPy arrays
     linear_co2 = np.array(atmospheric_co2_list)
@@ -83,7 +83,7 @@ def linear_regression(years_list, atmospheric_co2_list):
     r_squared=model_linear.score(linear_years,linear_co2)
     print(f"R² = {r_squared}")
 
-    plt.scatter(linear_years, linear_co2, label="data point")
+    plt.scatter(linear_years, linear_co2, label="data point") #Plots the training data (80% of the whole dataset)
     plt.plot(linear_years, linear_co2_predict, color="red", label="Linear regression")
     plt.title("Linear regression of atmospheric CO2 Concentration (in ppm) since 1958")
     plt.xlabel("Years since 1958")
@@ -102,7 +102,7 @@ def save_results(years_list,co2_ppm_list,co2_ppm_predictions_linear, co2_ppm_pre
         for i in range(len(years_list)): #Adds each list as its own column
             writer.writerow([years_list[i],co2_ppm_list[i],co2_ppm_predictions_linear[i], co2_ppm_predict_polynomial[i]])
 
-""" Fits a polynomial regression to the atmospheric CO2 concentration over time data and predicts the CO2 level from 2017 (end date of dataset) till 2030"""
+""" Fits a polynomial regression to the atmospheric CO2 concentration over time data and predicts the CO2 level from 2017 (end date of dataset) and one point in 2030"""
 def polynomial_regression(years_list, atmospheric_co2_list, degree = 2):
     x = np.array(years_list).reshape(-1, 1) #Reshapes the data into a 2d array of dimensions number of samples x number of features
     y = np.array(atmospheric_co2_list) #Transforms the output list into a np array
@@ -126,7 +126,7 @@ def polynomial_regression(years_list, atmospheric_co2_list, degree = 2):
     r_squared_poly = model_poly.score(x_poly, y)
     print(f"R² = {r_squared_poly}")
 
-    plt.scatter(years_list, atmospheric_co2_list, label="data point")
+    plt.scatter(years_list, atmospheric_co2_list, label="data point") #Plots the training data (80% of the whole dataset)
     plt.plot(years_list, model_poly.predict(x_poly), color="red", label="Polynomial regression")
     plt.title("Polynomial regression of atmospheric CO2 since 1958")
     plt.xlabel("Years since 1958")
@@ -202,5 +202,5 @@ def main(dataset_name):
     save_results(years_since_1958, atmospheric_co2, whole_linear, whole_polynomial)
     compare_models(linear_model, polynomial_model, years_validation, co2_validation, years_training, co2_training)
 
-dataset_name = "MaunaLoaCO2.csv" #The file needs to be within the same directory as the PyCharm file.
+dataset_name = "MaunaLoaCO2.csv" #Document should be within the same directory as PyCharm, in a data folder.
 main(dataset_name)
